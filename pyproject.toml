@@ -1,0 +1,52 @@
+[project]
+name = "backcountry-loader"
+version = "0.2.1"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "src/backcountry_runtime/LICENSE-omlx"]
+description = "Runs backcountry results in an MLX app: mark one function with @backcountry.tune and it uses the verified faster kernels and loops stored beside it"
+authors = [{ name = "Shivam Garg" }]
+requires-python = ">=3.10"  # 3.10 to 3.14 each ship a prebuilt graph binary (tools/build_graph_native.py)
+keywords = ["mlx", "apple-silicon", "metal", "kernels", "llm", "inference"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mlx>=0.32.4; sys_platform == \"darwin\"",   # the newest MLX, never pinned
+    "numpy>=2.0",
+    # only to build the graph extension for an MLX the prebuilt binaries are not for
+    "nanobind==3.1.0",
+    "cmake>=3.27",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://github.com/shivamg05/backcountry-loader"
+Repository = "https://github.com/shivamg05/backcountry-loader"
+Issues = "https://github.com/shivamg05/backcountry-loader/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Two import names: backcountry (what an app writes: @backcountry.tune, apply, compare) and
+# backcountry_runtime (what a result imports). The optimizer, a separate package, installs
+# backcountry/harness beside the first.
+[tool.hatch.build.targets.wheel]
+packages = ["src/backcountry", "src/backcountry_runtime"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/tools", "/pyproject.toml", "/uv.lock", "/README.md", "/LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
