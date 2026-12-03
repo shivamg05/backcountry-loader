@@ -1,0 +1,24 @@
+[project]
+name = "backcountry"
+version = "0.0.1"   # stays below every optimizer release: an install that also sees the optimizer's index takes that one
+readme = "README.md"
+license = "Apache-2.0"
+description = "Makes MLX models faster on Apple Silicon without changing their answers. This PyPI package installs the free loader and says how to get the optimizer"
+authors = [{ name = "Shivam Garg" }]
+requires-python = ">=3.10"
+dependencies = ["backcountry-loader"]
+
+[project.urls]
+Homepage = "https://github.com/shivamg05/backcountry-loader"
+
+[project.scripts]
+backcountry = "backcountry._about:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# backcountry/__init__.py belongs to backcountry-loader; this adds one module beside it
+[tool.hatch.build.targets.wheel]
+only-include = ["src/backcountry/_about.py"]
+sources = ["src"]
